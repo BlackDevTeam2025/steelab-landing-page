@@ -31,8 +31,6 @@ export const hero = {
     'We spend time with the people who do the work, then design, build and run the software and AI they need, starting with a first version they can try.',
   primary: { label: 'Start a project', href: '#contact' },
   secondary: { label: 'Explore our work', href: '#what-we-build' },
-  // Looping hero film (muted). TODO: swap for the designer's version.
-  film: '/media/hero-loop.mp4',
 };
 
 // ── Clients ──────────────────────────────────────────────────
