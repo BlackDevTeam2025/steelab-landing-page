@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import portrait from '../assets/gateway.png';
+import portrait from '../assets/team.png';
 import { method } from '../data/site';
 ---
 <section class="fm" id="how-we-work" aria-labelledby="method-title">
@@ -12,8 +12,8 @@ import { method } from '../data/site';
     </div>
     <div class="fm__body">
       <figure class="fm__portrait">
-        <Image src={portrait} alt="Illustration of the Steelab AI gateway protecting a server rack" widths={[400, 640]}
-          sizes="(max-width: 730px) 100vw, 36vw" />
+        <Image src={portrait} alt="Steelab engineers working at their desks" widths={[480, 800, 1200]}
+          sizes="(max-width: 730px) 100vw, 36vw" style="object-position: 84% 50%" />
         <figcaption><span>{method.portraitCaption[0]}</span><span>{method.portraitCaption[1]}</span></figcaption>
       </figure>
       <ol class="fm__steps">
