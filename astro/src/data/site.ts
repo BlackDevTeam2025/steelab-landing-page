@@ -7,15 +7,20 @@ import type { ImageMetadata } from 'astro';
 export const site = {
   name: 'Steelab',
   url: 'https://steelab.tech',
-  title: 'Steelab | Software and AI Engineering for Business',
+  title: 'Steelab | AI-first Software Engineering Team in Vietnam',
   description:
-    'Steelab builds internal tools, digital products, applied AI and data infrastructure for Vietnamese businesses, working side by side with the people who do the work.',
+    'Steelab is an AI-first engineering team: AI speeds up how we scope, build and ship, and our engineers review, test and sign off every release.',
   email: 'contact@steelab.tech',
   phone: '0968 667 361',
   phoneHref: 'tel:0968667361',
   phoneIntl: '+84-968-667-361',
   ogImageSize: ['640', '640'], // update when og-image.png is replaced
   location: 'Hanoi, Vietnam',
+  // Profiles used as JSON-LD sameAs. TODO(owner): add the LinkedIn company page when it exists.
+  sameAs: [
+    'https://www.linkedin.com/in/sktt1black/',
+    'https://www.facebook.com/profile.php?id=61579875728005',
+  ],
   company: {
     name: 'CÔNG TY TNHH STEELAB',
     legalName: 'STEELAB COMPANY LIMITED',
@@ -262,9 +267,9 @@ export const footer = {
   mission: 'We build software and AI for Vietnamese businesses, side by side with their teams.',
   groupTitle: 'What we build',
   group: [
-    ['Internal tools', 'Cross-team workflows', '/#internal-tools'],
-    ['Digital products', 'Portals and apps', '/#digital-products'],
-    ['Applied AI', 'Assistants and agents', '/#applied-ai'],
-    ['Data infrastructure', 'APIs and access control', '/#data-infrastructure'],
+    ['Internal tools', 'Cross-team workflows', '/services/internal-tools/'],
+    ['Digital products', 'Portals and apps', '/services/digital-products/'],
+    ['Applied AI', 'Assistants and agents', '/services/applied-ai/'],
+    ['Data infrastructure', 'APIs and access control', '/services/data-infrastructure/'],
   ],
 };

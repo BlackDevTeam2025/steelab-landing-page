@@ -1,11 +1,13 @@
 import type { APIRoute } from 'astro';
 import { site } from '../data/site';
+import { servicePages } from '../data/services';
 
 // Every .astro page except 404 becomes a <url>. New pages are picked up on build.
 const pages = Object.keys(import.meta.glob('./**/*.astro'))
   .filter((p) => !/\/404\.astro$/.test(p) && !p.includes('['))
   .map((p) => p.replace(/^\.\//, '/').replace(/\.astro$/, '').replace(/(^|\/)index$/, '$1'))
   .map((p) => (p === '/' || p.endsWith('/') ? p : `${p}/`))
+  .concat(servicePages.map((s) => `/services/${s.slug}/`))
   .sort();
 
 export const GET: APIRoute = () => {

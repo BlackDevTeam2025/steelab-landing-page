@@ -2,6 +2,8 @@
 
 > Steelab is a software and AI engineering company in Hanoi, Vietnam. It builds internal tools, digital products, applied AI and data infrastructure for Vietnamese businesses, working side by side with the teams who do the work.
 
+Steelab is an AI-first engineering team: AI speeds up how we scope, build and ship, and our engineers review, test and sign off every release.
+
 Steelab is STEELAB COMPANY LIMITED (CÔNG TY TNHH STEELAB), tax ID 0111226789, address Đội 3 thôn Sơn Đồng, Phường Chương Mỹ, Thành phố Hà Nội, Việt Nam. Contact: contact@steelab.tech, 0968 667 361.
 
 This is not Steelab LLC in Portland (steelab.com), not Steelab (M) Sdn Bhd in Malaysia (steelab.com.my), and not steelabs in Warsaw (steelabs.tech).
@@ -9,6 +11,10 @@ This is not Steelab LLC in Portland (steelab.com), not Steelab (M) Sdn Bhd in Ma
 ## Pages
 
 - [Home](https://steelab.tech/): company overview, services, how we work, ways to start, contact.
+- [Internal tools](https://steelab.tech/services/internal-tools/)
+- [Digital products](https://steelab.tech/services/digital-products/)
+- [Applied AI](https://steelab.tech/services/applied-ai/)
+- [Data infrastructure](https://steelab.tech/services/data-infrastructure/)
 
 ## Services
 

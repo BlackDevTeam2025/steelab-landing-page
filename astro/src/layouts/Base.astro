@@ -3,7 +3,7 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { site, services } from '../data/site';
 
-const { title = site.title, description = site.description, noindex = false } = Astro.props;
+const { title = site.title, description = site.description, noindex = false, schema = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og-image.png', site.url).href;
 
@@ -30,7 +30,7 @@ const jsonLd = {
         addressRegion: site.company.city,
         addressCountry: 'VN',
       },
-      // TODO(owner): add sameAs (LinkedIn company page, GitHub…) once the profiles match this site.
+      sameAs: site.sameAs,
     },
     {
       '@type': 'ProfessionalService',
@@ -58,6 +58,7 @@ const jsonLd = {
       inLanguage: 'en',
       publisher: { '@id': orgId },
     },
+    ...schema,
   ],
 };
 ---

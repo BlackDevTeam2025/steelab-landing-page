@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+import { servicePages, type ServicePage } from '../../data/services';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return servicePages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: ServicePage };
+const url = new URL(`/services/${page.slug}/`, site.url).href;
+const others = servicePages.filter((p) => p.slug !== page.slug);
+
+const schema = [
+  {
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: page.name,
+    description: page.description,
+    url,
+    serviceType: page.name,
+    areaServed: 'VN',
+    provider: { '@id': `${site.url}/#organization` },
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: page.faq.map(([q, a]) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: page.name, item: url },
+    ],
+  },
+];
+---
+<Base title={page.title} description={page.description} schema={schema}>
+  <Header />
+  <main id="main-content" class="sp">
+    <section class="wrap sp__hero">
+      <nav class="sp__crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/#what-we-build">What we build</a></nav>
+      <p class="eyebrow"><span class="signal-line"></span>What we build</p>
+      <h1>{page.name}</h1>
+      <p class="sp__lede">{page.lede}</p>
+      <a class="btn" href="#contact">Talk to an engineer <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="wrap sp__block" aria-labelledby="build-title">
+      <h2 id="build-title">What we build</h2>
+      <dl class="sp__grid">
+        {page.build.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="wrap sp__block" aria-labelledby="approach-title">
+      <h2 id="approach-title">How we work</h2>
+      <ol class="sp__steps">{page.approach.map((s) => <li>{s}</li>)}</ol>
+      <p class="sp__note">Ways to start: a <a href="/#get-started">2-week discovery</a>, a system integration in two to four weeks, or one pilot taken into production.</p>
+    </section>
+
+    <section class="wrap sp__block" aria-labelledby="notfor-title">
+      <h2 id="notfor-title">What we do not take on</h2>
+      <ul class="sp__list">{page.notFor.map((s) => <li>{s}</li>)}</ul>
+    </section>
+
+    <section class="wrap sp__block" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <div class="sp__faq">
+        {page.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </section>
+
+    <nav class="wrap sp__block" aria-labelledby="more-title">
+      <h2 id="more-title">Other services</h2>
+      <ul class="sp__more">
+        {others.map((p) => <li><a href={`/services/${p.slug}/`}>{p.name} <span aria-hidden="true">→</span></a></li>)}
+      </ul>
+    </nav>
+
+    <Contact />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .sp__hero { padding-block: clamp(8rem, 12vw, 11rem) clamp(3rem, 5vw, 4.5rem); }
+  .sp__crumbs { color: #515d71; font-size: .85rem; margin-bottom: 1.5rem; }
+  .sp__crumbs a:hover { text-decoration: underline; }
+  .sp__hero h1 { letter-spacing: -.06em; font-size: clamp(2.8rem, 6vw, 5.4rem); font-weight: 630; line-height: .98; margin-block: 1.1rem 1.4rem; }
+  .sp__lede { color: #273951; max-width: 46ch; font-size: clamp(1.05rem, 1.4vw, 1.3rem); line-height: 1.5; margin-bottom: 2rem; }
+  .sp__block { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 4vw, 3.75rem); display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1.5fr); gap: 2rem; }
+  .sp__block h2 { letter-spacing: -.04em; font-size: clamp(1.5rem, 2.2vw, 2.1rem); font-weight: 620; line-height: 1.1; }
+  .sp__block > :not(h2) { grid-column: 2; }
+  .sp__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2.5rem; margin: 0; }
+  .sp__grid dt { font-weight: 650; font-size: 1.1rem; border-top: 3px solid #1454d7; padding-top: .7rem; width: fit-content; }
+  .sp__grid dd { color: #485871; margin: .4rem 0 0; line-height: 1.5; }
+  .sp__steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+  .sp__steps li { counter-increment: s; display: grid; grid-template-columns: 2.5rem 1fr; line-height: 1.5; color: #273951; }
+  .sp__steps li::before { content: '0' counter(s); color: #1454d7; font-family: var(--font-mono); font-size: .85rem; padding-top: .15rem; }
+  .sp__note { color: #485871; margin-top: 1.5rem; line-height: 1.5; }
+  .sp__note a, .sp__more a { color: #174ab1; font-weight: 600; }
+  .sp__note a:hover, .sp__more a:hover { text-decoration: underline; }
+  .sp__list { padding-left: 1.2rem; margin: 0; list-style: disc; display: grid; gap: .6rem; color: #273951; line-height: 1.5; }
+  .sp__faq { display: grid; }
+  .sp__faq details { border-bottom: 1px solid var(--line); padding-block: 1rem; }
+  .sp__faq summary { font-weight: 620; cursor: pointer; font-size: 1.05rem; }
+  .sp__faq p { color: #485871; margin-top: .6rem; line-height: 1.55; max-width: 62ch; }
+  .sp__more { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .75rem 2rem; }
+  @media (max-width: 800px) {
+    .sp__block { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .sp__block > :not(h2) { grid-column: 1; }
+    .sp__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

@@ -16,6 +16,7 @@ import { services } from '../data/site';
           <dl class="svc__examples">
             {s.examples.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
+          <a class="svc__more" href={`/services/${s.id}/`}>More on {s.name.toLowerCase()} <span aria-hidden="true">→</span></a>
         </article>
       ))}
     </div>
