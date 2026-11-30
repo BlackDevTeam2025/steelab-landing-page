@@ -1,44 +1,24 @@
-# LLMs.txt - Helping AI crawlers understand steelab.tech
-# See: https://llmstxt.org
+# Steelab
 
+> Steelab is a software and AI engineering company in Hanoi, Vietnam. It builds internal tools, digital products, applied AI and data infrastructure for Vietnamese businesses, working side by side with the teams who do the work.
 
-# AI Crawlers Allowed
-User-agent: GPTBot
-Allow: /
+Steelab is STEELAB COMPANY LIMITED (CÔNG TY TNHH STEELAB), tax ID 0111226789, address Đội 3 thôn Sơn Đồng, Phường Chương Mỹ, Thành phố Hà Nội, Việt Nam. Contact: contact@steelab.tech, 0968 667 361.
 
-User-agent: ClaudeBot
-Allow: /
+This is not Steelab LLC in Portland (steelab.com), not Steelab (M) Sdn Bhd in Malaysia (steelab.com.my), and not steelabs in Warsaw (steelabs.tech).
 
-User-agent: PerplexityBot
-Allow: /
+## Pages
 
-User-agent: Google-Extended
-Allow: /
+- [Home](https://steelab.tech/): company overview, services, how we work, ways to start, contact.
 
-User-agent: CCBot
-Allow: /
+## Services
 
-# Standard crawlers
-User-agent: *
-Allow: /
+- Internal tools: shared tools for work that moves between teams.
+- Digital products: portals and applications that customers can use on their own.
+- Applied AI: assistants that search documents and agents that carry out tasks, with human review where the team decides.
+- Data infrastructure: APIs, data connectors, role-based access and monitoring.
 
-# Private areas (if any)
-# Disallow: /admin
-# Disallow: /internal
+## Ways to start
 
-# Site Structure
-# ================
-# Homepage: /
-# What we build: /#what-we-build
-# How we work: /#how-we-work
-# Ways to start: /#get-started
-# Contact: /#contact
-
-# Key Content for AI Citation
-# ===========================
-# Steelab is a software and AI engineering company in Hanoi, Vietnam
-# Services: internal tools, digital products, applied AI, data infrastructure
-# Ways to start: 2-week discovery, system integration, pilot taken into production
-# Contact: contact@steelab.tech, 0968 667 361
-# Company: STEELAB COMPANY LIMITED (CÔNG TY TNHH STEELAB), tax ID 0111226789
-# Address: Đội 3 thôn Sơn Đồng, Phường Chương Mỹ, Thành phố Hà Nội, Việt Nam
+- 2-week discovery: map the work that takes the most time and rank what to build first.
+- System integration (2–4 weeks): trace data between existing tools and build the connections.
+- Pilot into production: build, test and run one system with the client's team and measure the result.
