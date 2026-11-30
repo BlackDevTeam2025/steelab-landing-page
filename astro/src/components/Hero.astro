@@ -1,64 +1,53 @@
 ---
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 import Accent from './Accent.astro';
 import { hero } from '../data/site';
+import desktopBg from '../assets/hero-bg/desktop.png';
+import mobileBg from '../assets/hero-bg/mobile.png';
 
-// Every image in src/assets/hero/ becomes a slide, in file-name order.
-// TODO: replace the placeholder crops with the designer's images (about 2200x1000, landscape).
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/hero/*.{jpg,jpeg,png,webp}', { eager: true });
-const slides = Object.keys(files).sort().map((k) => files[k].default);
+// Hero background from the brand kit (variant B: cream field, hex grid, workflow card).
+// Desktop and mobile use different crops, so the <picture> is written by hand.
+const desktopWidths = [1280, 1920, 2560];
+const desktop = await Promise.all(desktopWidths.map((width) => getImage({ src: desktopBg, width, format: 'webp', quality: 86 })));
+const mobile = await Promise.all([540, 1080].map((width) => getImage({ src: mobileBg, width, format: 'webp', quality: 86 })));
+const srcset = (imgs: { src: string; attributes: Record<string, any> }[]) =>
+  imgs.map((img) => `${img.src} ${img.attributes.width}w`).join(', ');
 ---
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap hero__inner">
     <div class="hero__copy">
-      <p class="hero__discipline">{hero.discipline}</p>
-      <h1 id="hero-title"><Accent text={hero.title} /></h1>
-      <p class="hero__intro">{hero.intro}</p>
-      <div class="hero__actions">
+      <p class="hero__discipline hero__in" style="--d: 0">{hero.discipline}</p>
+      <h1 id="hero-title" class="hero__in" style="--d: 1"><Accent text={hero.title} /></h1>
+      <p class="hero__intro hero__in" style="--d: 2">{hero.intro}</p>
+      <div class="hero__actions hero__in" style="--d: 3">
         <a class="hero__contact" href={hero.primary.href}>{hero.primary.label} <span aria-hidden="true">↗</span></a>
         <a class="hero__work" href={hero.secondary.href}>{hero.secondary.label} <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </div>
   <div class="hero__scene" aria-hidden="true">
-    {slides.map((src, i) => (
-      <Image class="hero__slide" data-active={i === 0 ? 'true' : undefined} src={src} alt=""
-        widths={[640, 1024, 1600, 2200]} sizes="(max-width: 700px) 100vw, 83vw" width={1600}
-        loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
-    ))}
+    <picture>
+      <source media="(max-width: 700px)" srcset={srcset(mobile)} sizes="100vw" />
+      <img class="hero__bg" src={desktop[1].src} srcset={srcset(desktop)} sizes="100vw"
+        width="2560" height="1024" alt="" loading="eager" fetchpriority="high" decoding="async" />
+    </picture>
   </div>
-  {slides.length > 1 && (
-    <button class="hero__slideControl" type="button" hidden
-      aria-label="Pause the slideshow" title="Pause the slideshow">
-      <span data-playing="true" aria-hidden="true"></span>
-    </button>
-  )}
 </section>
 
 <script>
-  const slides = [...document.querySelectorAll<HTMLImageElement>('.hero__slide')];
-  const btn = document.querySelector<HTMLButtonElement>('.hero__slideControl');
-  if (btn && slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const icon = btn.querySelector('span')!;
-    let i = 0;
-    let timer: number | undefined;
-    const next = () => {
-      slides[i].removeAttribute('data-active');
-      i = (i + 1) % slides.length;
-      slides[i].dataset.active = 'true';
+  // Background drifts a little slower than the page while the hero is on screen.
+  const bg = document.querySelector<HTMLElement>('.hero__bg');
+  const heroEl = document.querySelector<HTMLElement>('.hero');
+  if (bg && heroEl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY;
+      if (y > heroEl.offsetHeight) return;
+      bg.style.setProperty('--parallax', `${y * 0.18}px`);
     };
-    const set = (playing: boolean) => {
-      clearInterval(timer);
-      if (playing) timer = window.setInterval(next, 6000);
-      icon.dataset.playing = String(playing);
-      const label = playing ? 'Pause the slideshow' : 'Play the slideshow';
-      btn.setAttribute('aria-label', label);
-      btn.title = label;
-    };
-    slides.slice(1).forEach((s) => (s.loading = 'eager')); // fetch the rest once the page is up
-    btn.hidden = false;
-    btn.addEventListener('click', () => set(icon.dataset.playing !== 'true'));
-    set(true);
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
   }
 </script>

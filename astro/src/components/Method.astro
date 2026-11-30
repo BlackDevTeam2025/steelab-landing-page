@@ -5,20 +5,20 @@ import { method } from '../data/site';
 ---
 <section class="fm" id="how-we-work" aria-labelledby="method-title">
   <div class="wrap">
-    <p class="eyebrow"><span class="signal-line" aria-hidden="true"></span>{method.eyebrow}</p>
-    <div class="fm__heading">
+    <p class="eyebrow" data-reveal><span class="signal-line" aria-hidden="true"></span>{method.eyebrow}</p>
+    <div class="fm__heading" data-reveal style="--i: 1">
       <h2 id="method-title">{method.title} <em>{method.titleAccent}</em></h2>
       <p>{method.intro}</p>
     </div>
     <div class="fm__body">
-      <figure class="fm__portrait">
+      <figure class="fm__portrait" data-reveal="clip">
         <Image src={portrait} alt="Steelab engineers working at their desks" widths={[480, 800, 1200]}
           sizes="(max-width: 730px) 100vw, 36vw" style="object-position: 84% 50%" />
         <figcaption><span>{method.portraitCaption[0]}</span><span>{method.portraitCaption[1]}</span></figcaption>
       </figure>
       <ol class="fm__steps">
         {method.steps.map(([h, p], i) => (
-          <li>
+          <li data-reveal style={`--i: ${i}`}>
             <span class="fm__index">{String(i + 1).padStart(2, '0')}</span>
             <div><h3>{h}</h3><p>{p}</p></div>
           </li>

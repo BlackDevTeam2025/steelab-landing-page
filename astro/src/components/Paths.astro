@@ -6,13 +6,13 @@ import { engagement } from '../data/site';
 ---
 <section class="why" id="get-started" aria-labelledby="engagement-title">
   <div class="why__inner">
-    <header class="why__heading">
+    <header class="why__heading" data-reveal>
       <h2 id="engagement-title">{engagement.title}</h2>
       <p>{engagement.intro}</p>
     </header>
     <div class="why__paths">
-      {engagement.paths.map((p) => (
-        <article class="why__path">
+      {engagement.paths.map((p, i) => (
+        <article class="why__path" data-reveal style={`--i: ${i}`}>
           {p.art === 'program' && (
             <div class="why__art why__program" aria-hidden="true">
               <div class="why__brand"><Image class="why__brandMark" src={mark} alt="" width={64} />{p.brand}</div>
