@@ -1,0 +1,129 @@
+---
+import { Image } from 'astro:assets';
+import mapUrl from '../assets/world-dots.svg?url';
+import { clients, clientsSection as cs, mapPins, mapCities } from '../data/site';
+
+const industries = [...new Set(clients.map((c) => c.industry))];
+const countries = [...new Set(clients.map((c) => c.country))];
+const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+---
+<section class="cw" id="clients" aria-labelledby="clients-heading">
+  <div class="cw__inner">
+    <header class="cw__header">
+      <div>
+        <p class="cw__kicker">{cs.kicker}</p>
+        <h2 id="clients-heading">{cs.title}</h2>
+      </div>
+      <p class="cw__lede">{cs.lede}</p>
+    </header>
+
+    <figure class="cw__atlas">
+      <div class="cw__atlasHeader">
+        <p><b>{clients.length}</b> clients</p>
+        <p><b>{industries.length}</b> industries</p>
+      </div>
+      <div class="cw__map" role="group" aria-label="Map of the countries where our clients are" style={`--map:url(${mapUrl})`}>
+        {mapCities.map((c) => <i class="cw__city" style={`left:${c.left}%;top:${c.top}%`} title={c.name}></i>)}
+        {countries.filter((c) => mapPins[c]).map((c) => {
+          const p = mapPins[c];
+          const n = clients.filter((x) => x.country === c).length;
+          return (
+            <button class="cw__pin" type="button" data-active="true" data-side={p.side}
+              style={`left:${p.left}%;top:${p.top}%`} aria-label={`${c}, ${count(n, 'client', 'clients')}`}>
+              <i></i><span class="cw__label">{c}</span><span class="cw__code">{p.code}</span>
+            </button>
+          );
+        })}
+      </div>
+      <figcaption class="cw__caption">
+        <span class="cw__captionHeading">{cs.captionHeading}</span>
+        <span>{cs.caption}</span>
+      </figcaption>
+    </figure>
+
+    <div class="cw__filters" role="group" aria-label="Filter clients by industry">
+      <button type="button" data-filter="all" aria-pressed="true">All <span>{clients.length}</span></button>
+      {industries.map((ind) => (
+        <button type="button" data-filter={ind} aria-pressed="false">
+          {ind} <span>{clients.filter((c) => c.industry === ind).length}</span>
+        </button>
+      ))}
+    </div>
+    <p class="sr-only" role="status" id="client-status">{clients.length} clients in this selection</p>
+
+    <ul class="cw__grid" id="client-list" data-limit={cs.limit}>
+      {clients.map((c, i) => (
+        <li data-industry={c.industry} hidden={i >= cs.limit}>
+          <button class="cw__card" type="button" data-dialog={`case-${c.id}`} aria-label={`View the project with ${c.name}`}>
+            <span class="cw__brandTile">
+              {c.logo ? <Image class="cw__brand" src={c.logo} alt="" width={416} /> : <span class="wordmark">{c.name}</span>}
+            </span>
+            <span class="cw__cardFooter">
+              <span>
+                <strong>{c.name}</strong>
+                <small>{c.project} · {c.industry}</small>
+              </span>
+              <i aria-hidden="true">+</i>
+            </span>
+          </button>
+          <dialog class="cw__dialog" id={`case-${c.id}`} aria-labelledby={`case-${c.id}-heading`}>
+            <article class="cw__case">
+              <div class="cw__caseBar">
+                <span>{c.country} · {c.industry}</span>
+                <button type="button" data-close aria-label="Close project">×</button>
+              </div>
+              <span class="cw__brandTile">
+                {c.logo ? <Image class="cw__brand" src={c.logo} alt={c.name} width={416} /> : <span class="wordmark">{c.name}</span>}
+              </span>
+              <div class="cw__caseBody">
+                <p class="cw__caseName">{c.name}</p>
+                <h3 id={`case-${c.id}-heading`}>{c.heading}</h3>
+                <p>{c.body}</p>
+                <p class="cw__context">{c.context}</p>
+                {c.url && <a href={c.url} target="_blank" rel="noopener">{new URL(c.url).hostname.replace(/^www\./, '')} <span aria-hidden="true">↗</span></a>}
+              </div>
+            </article>
+          </dialog>
+        </li>
+      ))}
+    </ul>
+    {clients.length > cs.limit && (
+      <button class="cw__more" type="button">See all {clients.length} clients <span aria-hidden="true">↓</span></button>
+    )}
+  </div>
+</section>
+
+<script>
+  const root = document.getElementById('clients')!;
+  const items = [...root.querySelectorAll<HTMLLIElement>('#client-list > li')];
+  const filters = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const more = root.querySelector<HTMLButtonElement>('.cw__more');
+  const status = root.querySelector('#client-status')!;
+  const limit = Number(root.querySelector<HTMLElement>('#client-list')!.dataset.limit);
+  let filter = 'all';
+  let expanded = false;
+
+  const render = () => {
+    const match = items.filter((li) => filter === 'all' || li.dataset.industry === filter);
+    const showAll = expanded || filter !== 'all';
+    items.forEach((li) => (li.hidden = true));
+    match.forEach((li, i) => (li.hidden = !showAll && i >= limit));
+    if (more) more.hidden = showAll || match.length <= limit;
+    filters.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    status.textContent = `${match.length} ${match.length === 1 ? 'client' : 'clients'} in this selection`;
+  };
+
+  filters.forEach((b) => b.addEventListener('click', () => { filter = b.dataset.filter!; render(); }));
+  root.querySelectorAll('.cw__pin').forEach((p) => p.addEventListener('click', () => {
+    filter = 'all'; render();
+    document.getElementById('client-list')!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  more?.addEventListener('click', () => { expanded = true; render(); });
+
+  root.querySelectorAll<HTMLButtonElement>('[data-dialog]').forEach((card) => {
+    const dlg = document.getElementById(card.dataset.dialog!) as HTMLDialogElement;
+    card.addEventListener('click', () => dlg.showModal());
+    dlg.querySelector('[data-close]')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  });
+</script>

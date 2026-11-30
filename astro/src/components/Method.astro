@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/gateway.png';
+import { method } from '../data/site';
+---
+<section class="fm" id="how-we-work" aria-labelledby="method-title">
+  <div class="wrap">
+    <p class="eyebrow"><span class="signal-line" aria-hidden="true"></span>{method.eyebrow}</p>
+    <div class="fm__heading">
+      <h2 id="method-title">{method.title} <em>{method.titleAccent}</em></h2>
+      <p>{method.intro}</p>
+    </div>
+    <div class="fm__body">
+      <figure class="fm__portrait">
+        <Image src={portrait} alt="Illustration of the Steelab AI gateway protecting a server rack" widths={[400, 640]}
+          sizes="(max-width: 730px) 100vw, 36vw" />
+        <figcaption><span>{method.portraitCaption[0]}</span><span>{method.portraitCaption[1]}</span></figcaption>
+      </figure>
+      <ol class="fm__steps">
+        {method.steps.map(([h, p], i) => (
+          <li>
+            <span class="fm__index">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3>{h}</h3><p>{p}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

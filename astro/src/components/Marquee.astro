@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { clients, marquee } from '../data/site';
+const groups = [false, true];
+---
+<section class="mq" aria-labelledby="marquee-label">
+  <div class="mq__bar">
+    <a class="mq__link" href="#clients"><span id="marquee-label">{marquee.label}</span><span aria-hidden="true">↘</span></a>
+    <button class="mq__control" type="button" aria-label="Pause the moving logos">
+      <span class="mq__icon" aria-hidden="true"></span><span class="mq__state">Pause</span>
+    </button>
+  </div>
+  <div class="mq__window">
+    <div class="mq__track">
+      {groups.map((dup) => (
+        <ul class="mq__group" role="list" aria-hidden={dup ? 'true' : undefined}>
+          {clients.map((c) => (
+            <li class="mq__tile">
+              {c.logo
+                ? <Image class="mq__mark" src={c.logo} alt={dup ? '' : c.name} width={240} />
+                : <span class="wordmark">{c.name}</span>}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.mq__control')!;
+  const track = document.querySelector<HTMLElement>('.mq__track')!;
+  const icon = btn.querySelector<HTMLElement>('.mq__icon')!;
+  const state = btn.querySelector<HTMLElement>('.mq__state')!;
+  btn.addEventListener('click', () => {
+    const paused = track.dataset.paused !== 'true';
+    track.dataset.paused = icon.dataset.paused = String(paused);
+    state.textContent = paused ? 'Play' : 'Pause';
+    btn.setAttribute('aria-label', paused ? 'Play the moving logos' : 'Pause the moving logos');
+  });
+</script>

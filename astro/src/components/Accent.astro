@@ -1,0 +1,6 @@
+---
+// Renders text where *words* are wrapped in <em> (accent colour).
+const { text } = Astro.props as { text: string };
+const parts = text.split(/\*(.+?)\*/g);
+---
+{parts.map((p, i) => (i % 2 ? <em>{p}</em> : p))}

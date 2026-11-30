@@ -1,0 +1,15 @@
+---
+import { contact, site } from '../data/site';
+---
+<section class="fc" id="contact" aria-labelledby="contact-title">
+  <div class="wrap fc__inner">
+    <div>
+      <p class="eyebrow">{contact.eyebrow}</p>
+      <h2 id="contact-title">{contact.title} <em>{contact.titleAccent}</em></h2>
+    </div>
+    <div class="fc__action">
+      <p>{contact.text}</p>
+      <a class="btn btn--ink" href={`mailto:${site.email}`}>{contact.cta} <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../assets/mark.png';
+import pilot from '../assets/pilot.png';
+import { engagement } from '../data/site';
+---
+<section class="why" id="get-started" aria-labelledby="engagement-title">
+  <div class="why__inner">
+    <header class="why__heading">
+      <h2 id="engagement-title">{engagement.title}</h2>
+      <p>{engagement.intro}</p>
+    </header>
+    <div class="why__paths">
+      {engagement.paths.map((p) => (
+        <article class="why__path">
+          {p.art === 'program' && (
+            <div class="why__art why__program" aria-hidden="true">
+              <div class="why__brand"><Image class="why__brandMark" src={mark} alt="" width={64} />{p.brand}</div>
+              <div class="why__roadmap">
+                <strong>{p.roadmap!.title}</strong>
+                <div class="why__days">{p.roadmap!.days.map((d) => <span>{d}</span>)}</div>
+                <div class="why__bars"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          )}
+          {p.art === 'flow' && (
+            <div class="why__art why__flow" aria-hidden="true">
+              <div class="why__brand">{p.brand}</div>
+              <div class="why__dataFlow">
+                <div class="why__sources">{p.sources!.map((s) => <span>{s}</span>)}</div>
+                <div class="why__connector"></div>
+                <div class="why__database"><Image src={mark} alt="" width={96} /></div>
+              </div>
+            </div>
+          )}
+          {p.art === 'pilot' && (
+            <div class="why__art why__pilot" aria-hidden="true">
+              <Image src={pilot} alt="" widths={[400, 640]} sizes="(max-width: 700px) 100vw, 30vw" />
+              <span class="why__tvBrand"><Image class="why__brandMark" src={mark} alt="" width={64} />{p.brand}<span>{p.brandSuffix}</span></span>
+            </div>
+          )}
+          <h3>{p.name}</h3>
+          <p>{p.text}</p>
+          <a class="why__link" href={p.href}>{p.cta} <span aria-hidden="true">↗</span></a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
