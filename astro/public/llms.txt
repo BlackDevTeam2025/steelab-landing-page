@@ -39,4 +39,6 @@ Allow: /
 # Steelab is a software and AI engineering company in Hanoi, Vietnam
 # Services: internal tools, digital products, applied AI, data infrastructure
 # Ways to start: 2-week discovery, system integration, pilot taken into production
-# Contact: contact@steelab.vn, 0968 667 361
+# Contact: contact@steelab.tech, 0968 667 361
+# Company: STEELAB COMPANY LIMITED (CÔNG TY TNHH STEELAB), tax ID 0111226789
+# Address: Đội 3 thôn Sơn Đồng, Phường Chương Mỹ, Thành phố Hà Nội, Việt Nam

@@ -10,10 +10,20 @@ export const site = {
   title: 'Steelab | Software and AI Engineering for Business',
   description:
     'Steelab builds internal tools, digital products, applied AI and data infrastructure for Vietnamese businesses, working side by side with the people who do the work.',
-  email: 'contact@steelab.vn',
+  email: 'contact@steelab.tech',
   phone: '0968 667 361',
   phoneHref: 'tel:0968667361',
   location: 'Hanoi, Vietnam',
+  company: {
+    name: 'CÔNG TY TNHH STEELAB',
+    legalName: 'STEELAB COMPANY LIMITED',
+    taxId: '0111226789',
+    founded: '2025-09-23',
+    street: 'Đội 3 thôn Sơn Đồng',
+    ward: 'Phường Chương Mỹ',
+    city: 'Thành phố Hà Nội',
+    country: 'Việt Nam',
+  },
   talk: { label: 'Let’s talk', href: '#contact' },
 };
 

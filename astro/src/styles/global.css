@@ -564,6 +564,8 @@ html:has(dialog[open]) { overflow: hidden; }
 .sf__group a span { color: #bdc7da; font-size: .75rem; }
 .sf i { color: #9ac3ff; font-style: normal; }
 .sf__group i { margin-left: auto; }
+.sf__address { color: #c2cce0; padding: .55rem 0; font-size: .85rem; font-style: normal; line-height: 1.55; }
+.sf__legal { gap: .2rem 1.2rem; flex-wrap: wrap; display: flex; }
 .sf__base {
   color: #bdc7da; border-top: 1px solid #37435a; justify-content: space-between; align-items: center;
   padding-block: 1.25rem; font-size: .73rem; display: flex;
