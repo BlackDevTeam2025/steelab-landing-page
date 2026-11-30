@@ -15,6 +15,7 @@ export type ServicePage = {
   approach: string[]; // how this service runs, in order
   notFor: string[]; // what we do not take on
   faq: [string, string][];
+  aside?: { text: string; link: string; href: string }; // optional note under "What we build"
 };
 
 export const servicePages: ServicePage[] = [
@@ -92,6 +93,11 @@ export const servicePages: ServicePage[] = [
       ['Review and extraction', 'Pull key terms, dates and risks out of documents into structured data.'],
       ['AI inside your tools', 'AI features added to the internal tools and products your teams already use.'],
     ],
+    aside: {
+      text: 'Want your people to work with AI agents themselves? We also teach hands-on courses in Vietnamese at',
+      link: 'Build With AI',
+      href: 'https://steelab.click',
+    },
     approach: [
       'We pick one task where the team loses time and agree how to judge a good result.',
       'We build a first version on your real documents and test it with the people who do the task.',
