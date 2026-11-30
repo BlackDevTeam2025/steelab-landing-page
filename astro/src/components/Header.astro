@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { nav, site } from '../data/site';
+---
+<header class="nav">
+  <nav class="wrap nav__row" aria-label="Main navigation">
+    <a class="brand" href="#top" aria-label="Steelab">
+      <Image src={logo} alt="Steelab" width={264} loading="eager" fetchpriority="high" />
+    </a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
+      Menu <span aria-hidden="true">☰</span>
+    </button>
+    <div class="nav__links" id="nav-links" data-open="false">
+      <div class="nav__sections">
+        {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      </div>
+      <a class="nav__talk" href={site.talk.href}>{site.talk.label} <span aria-hidden="true">↗</span></a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-button')!;
+  const links = document.getElementById('nav-links')!;
+  const set = (open: boolean) => {
+    btn.setAttribute('aria-expanded', String(open));
+    links.dataset.open = String(open);
+  };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  links.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+</script>

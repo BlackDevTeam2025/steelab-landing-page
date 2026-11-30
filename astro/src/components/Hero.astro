@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import Accent from './Accent.astro';
+import scene from '../assets/team.png';
+import { hero } from '../data/site';
+---
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap hero__inner">
+    <div class="hero__copy">
+      <p class="hero__discipline">{hero.discipline}</p>
+      <h1 id="hero-title"><Accent text={hero.title} /></h1>
+      <p class="hero__intro">{hero.intro}</p>
+      <div class="hero__actions">
+        <a class="hero__contact" href={hero.primary.href}>{hero.primary.label} <span aria-hidden="true">↗</span></a>
+        <a class="hero__work" href={hero.secondary.href}>{hero.secondary.label} <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="hero__scene" aria-hidden="true">
+    <Image src={scene} alt="" widths={[640, 1024, 1600, 2200]} sizes="(max-width: 700px) 100vw, 83vw"
+      width={1600} loading="eager" fetchpriority="high" />
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+import { services } from '../data/site';
+---
+<section class="svc" id="what-we-build" aria-labelledby="services-title">
+  <div class="wrap svc__inner">
+    <header class="svc__intro">
+      <h2 id="services-title">{services.title}</h2>
+      <p>{services.intro}</p>
+      <a class="svc__link" href="#clients">{services.link} <span aria-hidden="true">↓</span></a>
+    </header>
+    <div class="svc__collection">
+      {services.items.map((s) => (
+        <article class="svc__cap" id={s.id} aria-labelledby={`${s.id}-title`}>
+          <h3 id={`${s.id}-title`}>{s.name}</h3>
+          <p class="svc__delivery">{s.text}</p>
+          <dl class="svc__examples">
+            {s.examples.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
