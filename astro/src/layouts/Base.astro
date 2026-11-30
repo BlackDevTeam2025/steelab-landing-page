@@ -1,26 +1,28 @@
 ---
 import '@fontsource-variable/inter';
 import '../styles/global.css';
-import { site } from '../data/site';
+import { site, services } from '../data/site';
 
-const { title = site.title, description = site.description } = Astro.props;
+const { title = site.title, description = site.description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og-image.png', site.url).href;
 
+const orgId = `${site.url}/#organization`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Organization',
-      name: 'Steelab',
+      '@id': orgId,
+      name: site.name,
       legalName: site.company.legalName,
-      alternateName: site.company.name,
+      alternateName: [site.company.name, site.company.legalName],
       taxID: site.company.taxId,
       foundingDate: site.company.founded,
-      url: site.url,
-      logo: new URL('/apple-touch-icon.png', site.url).href,
+      url: `${site.url}/`,
+      logo: { '@type': 'ImageObject', url: new URL('/logo.png', site.url).href },
       email: site.email,
-      telephone: site.phone,
+      telephone: site.phoneIntl,
       address: {
         '@type': 'PostalAddress',
         streetAddress: site.company.street,
@@ -28,13 +30,33 @@ const jsonLd = {
         addressRegion: site.company.city,
         addressCountry: 'VN',
       },
+      // TODO(owner): add sameAs (LinkedIn company page, GitHub…) once the profiles match this site.
     },
     {
       '@type': 'ProfessionalService',
-      name: 'Steelab',
-      url: site.url,
+      '@id': `${site.url}/#service`,
+      name: site.name,
+      url: `${site.url}/`,
+      image: ogImage,
       description: site.description,
       areaServed: 'VN',
+      provider: { '@id': orgId },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: services.title,
+        itemListElement: services.items.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: s.name, description: s.schema },
+        })),
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: site.name,
+      inLanguage: 'en',
+      publisher: { '@id': orgId },
     },
   ],
 };
@@ -47,7 +69,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#ffffff" />
@@ -58,7 +80,13 @@ const jsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={site.ogImageSize[0]} />
+    <meta property="og:image:height" content={site.ogImageSize[1]} />
+    <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>

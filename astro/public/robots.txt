@@ -1,5 +1,5 @@
 # Robots.txt for Steelab
-# https://steelab.vn/robots.txt
+# https://steelab.tech/robots.txt
 
 User-agent: GPTBot
 Allow: /
@@ -19,3 +19,4 @@ Allow: /
 User-agent: *
 Allow: /
 
+Sitemap: https://steelab.tech/sitemap.xml

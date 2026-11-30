@@ -13,6 +13,8 @@ export const site = {
   email: 'contact@steelab.tech',
   phone: '0968 667 361',
   phoneHref: 'tel:0968667361',
+  phoneIntl: '+84-968-667-361',
+  ogImageSize: ['640', '640'], // update when og-image.png is replaced
   location: 'Hanoi, Vietnam',
   company: {
     name: 'CÔNG TY TNHH STEELAB',
@@ -24,13 +26,13 @@ export const site = {
     city: 'Thành phố Hà Nội',
     country: 'Việt Nam',
   },
-  talk: { label: 'Let’s talk', href: '#contact' },
+  talk: { label: 'Let’s talk', href: '/#contact' },
 };
 
 export const nav = [
-  { label: 'What we build', href: '#what-we-build' },
+  { label: 'What we build', href: '/#what-we-build' },
   // { label: 'Clients', href: '#clients' }, // TODO: re-enable with real client data
-  { label: 'How we work', href: '#how-we-work' },
+  { label: 'How we work', href: '/#how-we-work' },
 ];
 
 export const hero = {
@@ -40,7 +42,7 @@ export const hero = {
   intro:
     'We spend time with the people who do the work, then design, build and run the software and AI they need, starting with a first version they can try.',
   primary: { label: 'Start a project', href: '#contact' },
-  secondary: { label: 'Explore our work', href: '#what-we-build' },
+  secondary: { label: 'Explore our work', href: '/#what-we-build' },
 };
 
 // ── Clients ──────────────────────────────────────────────────
@@ -147,6 +149,7 @@ export const services = {
   items: [
     {
       id: 'internal-tools',
+      schema: 'Shared tools for work that moves between teams.', // JSON-LD Service description
       name: 'Internal tools',
       text: 'We build shared tools for work that moves between teams, so everyone can see what they own and what comes next.',
       examples: [
@@ -156,6 +159,7 @@ export const services = {
     },
     {
       id: 'digital-products',
+      schema: 'Portals and applications that customers can use on their own.', // JSON-LD Service description
       name: 'Digital products',
       text: 'We design and build portals and applications that customers can use on their own, at any hour.',
       examples: [
@@ -165,6 +169,7 @@ export const services = {
     },
     {
       id: 'applied-ai',
+      schema: 'Assistants that search documents and agents that carry out tasks, with human review where the team decides.', // JSON-LD Service description
       name: 'Applied AI',
       text: 'We build assistants that search your documents and agents that carry out tasks. Your team decides which steps a person must review.',
       examples: [
@@ -174,6 +179,7 @@ export const services = {
     },
     {
       id: 'data-infrastructure',
+      schema: 'APIs, data connectors, role-based access and monitoring.', // JSON-LD Service description
       name: 'Data infrastructure',
       text: 'We connect systems through APIs and data connectors, set access rules for each role and monitor the data coming in.',
       examples: [
@@ -256,8 +262,9 @@ export const footer = {
   mission: 'We build software and AI for Vietnamese businesses, side by side with their teams.',
   groupTitle: 'What we build',
   group: [
-    ['Internal tools', 'Cross-team workflows', '#internal-tools'],
-    ['Applied AI', 'Assistants and agents', '#applied-ai'],
-    ['Data infrastructure', 'APIs and access control', '#data-infrastructure'],
+    ['Internal tools', 'Cross-team workflows', '/#internal-tools'],
+    ['Digital products', 'Portals and apps', '/#digital-products'],
+    ['Applied AI', 'Assistants and agents', '/#applied-ai'],
+    ['Data infrastructure', 'APIs and access control', '/#data-infrastructure'],
   ],
 };
