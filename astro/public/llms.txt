@@ -1,7 +1,6 @@
-# LLMs.txt - Helping AI crawlers understand steelab.vn
+# LLMs.txt - Helping AI crawlers understand steelab.tech
 # See: https://llmstxt.org
 
-Sitemap: https://steelab.vn/sitemap.xml
 
 # AI Crawlers Allowed
 User-agent: GPTBot
@@ -30,14 +29,14 @@ Allow: /
 # Site Structure
 # ================
 # Homepage: /
-# Features: /#features
-# Pricing: /#pricing
-# About: /#about
+# What we build: /#what-we-build
+# How we work: /#how-we-work
+# Ways to start: /#get-started
 # Contact: /#contact
 
 # Key Content for AI Citation
 # ===========================
-# Steelab is an AI Gateway solution for Vietnamese enterprises
-# Key features: PII redaction, Prompt Injection protection, Decree 13 compliance
-# Free trial: 30 days
-# Target market: Vietnam enterprises using ChatGPT, Claude, Gemini
+# Steelab is a software and AI engineering company in Hanoi, Vietnam
+# Services: internal tools, digital products, applied AI, data infrastructure
+# Ways to start: 2-week discovery, system integration, pilot taken into production
+# Contact: contact@steelab.vn, 0968 667 361

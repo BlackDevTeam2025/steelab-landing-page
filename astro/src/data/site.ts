@@ -7,9 +7,9 @@ import type { ImageMetadata } from 'astro';
 export const site = {
   name: 'Steelab',
   url: 'https://steelab.tech',
-  title: 'Steelab | Secure AI Gateway for Enterprise',
+  title: 'Steelab | Software and AI Engineering for Business',
   description:
-    'Steelab puts a secure AI gateway inside your business: personal data is masked before it reaches ChatGPT, Claude or Gemini, prompt attacks are blocked and every request is logged for Decree 13.',
+    'Steelab builds internal tools, digital products, applied AI and data infrastructure for Vietnamese businesses, working side by side with the people who do the work.',
   email: 'contact@steelab.vn',
   phone: '0968 667 361',
   phoneHref: 'tel:0968667361',
@@ -24,13 +24,15 @@ export const nav = [
 ];
 
 export const hero = {
-  discipline: 'Enterprise AI Security',
+  discipline: 'Forward deployed engineering',
   // Words wrapped in *asterisks* are shown in the accent colour.
-  title: 'Use *AI* without leaking your data.',
+  title: 'Engineers who work *inside* your business.',
   intro:
-    'We place a gateway between your people and ChatGPT, Claude and Gemini. Personal data is masked before it leaves, prompt attacks are stopped and every request is logged.',
-  primary: { label: 'Tell us your use case', href: '#contact' },
+    'We spend time with the people who do the work, then design, build and run the software and AI they need, starting with a first version they can try.',
+  primary: { label: 'Start a project', href: '#contact' },
   secondary: { label: 'Explore our work', href: '#what-we-build' },
+  // Looping hero film (muted). TODO: swap for the designer's version.
+  film: '/media/hero-loop.mp4',
 };
 
 // ── Clients ──────────────────────────────────────────────────
@@ -80,7 +82,7 @@ export const clients: Client[] = [
   },
   {
     id: 'customer-5', name: 'Customer 5', country: 'Vietnam', industry: 'Software',
-    project: 'Embedded AI gateway',
+    project: 'Embedded AI features',
     heading: 'AI inside a B2B product',
     body: 'We added AI features to an existing SaaS product, with per-tenant rules, usage metering and budget limits, so no customer data crosses between accounts.',
     context: 'Launched in six weeks.',
@@ -130,44 +132,45 @@ export const marquee = { label: 'Teams we work with' };
 
 export const services = {
   title: 'What we build',
-  intro: 'We build the gateway that keeps company data safe, and the AI tools your teams run on top of it.',
+  intro: 'We build the software your teams rely on, the products your customers use and the infrastructure that ties them together.',
   link: 'See how we work',
-  linkHref: '#how-we-work', // TODO: back to '#clients' when the clients section is on
+  linkHref: '#how-we-work', // TODO: 'Meet the teams' → '#clients' when the clients section is on
+  // Examples are Steelab projects. TODO: swap in other real projects if you prefer.
   items: [
     {
-      id: 'ai-gateway',
-      name: 'AI gateway',
-      text: 'One entry point for every AI request. We mask personal data, block prompt attacks, set quotas and keep a log of who sent what.',
+      id: 'internal-tools',
+      name: 'Internal tools',
+      text: 'We build shared tools for work that moves between teams, so everyone can see what they own and what comes next.',
       examples: [
-        ['Software', 'A SaaS company gives each tenant its own AI rules and budget.'],
-        ['Technology', 'One policy decides whether a request goes to OpenAI, Claude or Gemini.'],
+        ['Manufacturing', 'Plants run approval chains and shift reports in one workflow instead of on paper.'],
+        ['Logistics', 'Dispatchers get a new route as soon as a shipment is delayed.'],
       ],
     },
     {
-      id: 'legal-ai',
-      name: 'Legal AI',
-      text: 'We build tools that read contracts, compare clauses and score risk. A lawyer still signs off on every change.',
+      id: 'digital-products',
+      name: 'Digital products',
+      text: 'We design and build portals and applications that customers can use on their own, at any hour.',
       examples: [
-        ['Legal', 'In-house lawyers see risky clauses with a link to the source line.'],
-        ['Trade', 'Vietnamese and English contract versions are checked against each other.'],
+        ['Retail', 'Shoppers get answers about orders and deliveries on the web, social channels and the hotline.'],
+        ['Software', 'A B2B platform added AI features, with separate rules and budgets for each customer account.'],
       ],
     },
     {
-      id: 'automation',
-      name: 'Workflow automation',
-      text: 'We connect the steps that move between teams, so each person knows what they own and what comes next.',
+      id: 'applied-ai',
+      name: 'Applied AI',
+      text: 'We build assistants that search your documents and agents that carry out tasks. Your team decides which steps a person must review.',
       examples: [
-        ['Manufacturing', 'Plants run approvals and shift reports without paper handoffs.'],
-        ['Logistics', 'Dispatchers get new routes when a shipment is delayed.'],
+        ['Legal', 'In-house lawyers see risky contract clauses, each linked to the line it came from.'],
+        ['Real estate', 'Sales staff match buyers to projects and get a draft of the follow-up message.'],
       ],
     },
     {
-      id: 'copilots',
-      name: 'Internal assistants',
-      text: 'We build assistants that search your documents and answer with sources. Access follows each person’s role.',
+      id: 'data-infrastructure',
+      name: 'Data infrastructure',
+      text: 'We connect systems through APIs and data connectors, set access rules for each role and monitor the data coming in.',
       examples: [
-        ['Retail', 'Support agents answer order questions across every channel.'],
-        ['Real estate', 'Sales staff match buyers to projects and draft the follow-up.'],
+        ['Technology', 'One policy routes every request to OpenAI, Claude or Gemini and keeps a single audit trail.'],
+        ['Finance', 'Transactions are scored in real time from behaviour, channel and history.'],
       ],
     },
   ],
@@ -184,39 +187,40 @@ export const clientsSection = {
 
 export const method = {
   eyebrow: 'How we work',
-  title: 'The people who check your risks',
-  titleAccent: 'are the ones who build.',
+  title: 'We learn the work',
+  titleAccent: 'before we write the code.',
   intro:
-    'We start inside your operation. The engineers who review your AI use are the ones who deploy the gateway, connect your systems and stay through the first weeks.',
-  portraitCaption: ['Steelab AI Gateway', 'Steelab'],
+    'Our engineers start inside your operation. The people who map the problem build the first version, take it live and stay while it settles in.',
+  // TODO: replace with a real team photo (src/assets/) and names
+  portraitCaption: ['Steelab engineering team', 'Hanoi'],
   steps: [
-    ['Find where data leaves.', 'We look at which AI tools your teams already use and what they paste into them: contracts, customer lists, ID numbers.'],
-    ['Agree on the rules.', 'With your legal and IT leads we decide what gets masked, what gets blocked and which models each team may use.'],
-    ['Deploy the gateway.', 'In the cloud or on your own servers. Staff keep their usual tools while every request passes through Steelab.'],
-    ['Stay through production.', 'We watch the logs in the first weeks, tune the rules as new cases appear and train your team to run it.'],
+    ['Watch the real process.', 'We follow a real order, contract or report from start to finish with the person who handles it, spreadsheets and workarounds included.'],
+    ['Design it together.', 'We agree on what should change and sketch a first version. The people who showed us the problem are the first to try it.'],
+    ['Build on solid ground.', 'We connect your existing systems, clean up the data and set access for each role, so apps and AI share one foundation.'],
+    ['Stay after launch.', 'We watch the first weeks of real use, fix what breaks and train your team to run the system on its own.'],
   ],
 };
 
 export const engagement = {
   title: 'Three ways to start.',
-  intro: 'We can review your AI risk, put the gateway in front of your teams or build a first AI workflow with you.',
+  intro: 'We can help you decide what to build first, connect the systems you already have or take one idea into production.',
   // TODO: confirm durations and links
   paths: [
     {
       art: 'program',
-      brand: 'Steelab Assess',
-      roadmap: { title: '14-day review', days: ['5', '10', '14'] },
-      name: 'Measure the risk.',
-      text: 'In two weeks we map where AI is used, which data leaves the company and what Decree 13 asks of you. You get a ranked list of fixes.',
-      cta: 'Book an assessment',
+      brand: 'Steelab Discovery',
+      roadmap: { title: '2-week discovery', days: ['5', '10', '14'] },
+      name: 'Find where to start.',
+      text: 'In two weeks we sit with your teams, map the work that takes the most time and rank what is worth building first.',
+      cta: 'Book a discovery',
       href: '#contact',
     },
     {
       art: 'flow',
-      brand: 'AI Gateway',
-      sources: ['APPS', 'STAFF'],
-      name: 'Put a gateway in front.',
-      text: 'In two to four weeks the gateway is live in the cloud or on premise. Masking, blocking and audit logs are on from the first request.',
+      brand: 'Integration',
+      sources: ['ERP', 'CRM'],
+      name: 'Connect your systems.',
+      text: 'In two to four weeks we trace how data moves between your tools and build the connections, with access rules for each role.',
       cta: 'Talk to an engineer',
       href: '#contact',
     },
@@ -225,7 +229,7 @@ export const engagement = {
       brand: 'STEELAB',
       brandSuffix: '.PILOT',
       name: 'Take a pilot into production.',
-      text: 'We build one AI workflow with your team, such as contract review or customer support, run it on real cases and measure the result.',
+      text: 'We build, test and run one system with your team, such as contract review or customer support, and measure the result.',
       cta: 'Plan a pilot', // TODO: 'See client work' → '#clients' when clients are on
       href: '#contact',
     },
@@ -234,18 +238,18 @@ export const engagement = {
 
 export const contact = {
   eyebrow: 'Get in touch',
-  title: 'Where does AI put',
-  titleAccent: 'your data at risk?',
-  text: 'Tell us which AI tools your teams use today. In half an hour we will show you what Steelab would block and what it would let through.',
+  title: 'Where does your team',
+  titleAccent: 'lose the most time?',
+  text: 'Bring a product idea, a process that eats up your team’s week or systems that do not talk to each other. In half an hour we will work out where to begin.',
   cta: 'Book a conversation',
 };
 
 export const footer = {
-  mission: 'Secure AI gateways and AI engineering for businesses that handle personal data.',
+  mission: 'We build software and AI for Vietnamese businesses, side by side with their teams.',
   groupTitle: 'What we build',
   group: [
-    ['AI gateway', 'PII masking', '#ai-gateway'],
-    ['Legal AI', 'Contract review', '#legal-ai'],
-    ['Automation', 'Cross-team workflows', '#automation'],
+    ['Internal tools', 'Cross-team workflows', '#internal-tools'],
+    ['Applied AI', 'Assistants and agents', '#applied-ai'],
+    ['Data infrastructure', 'APIs and access control', '#data-infrastructure'],
   ],
 };
