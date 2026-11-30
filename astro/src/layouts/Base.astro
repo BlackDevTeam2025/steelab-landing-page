@@ -12,12 +12,22 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Organization',
-      name: 'Steelab Tech',
+      name: 'Steelab',
+      legalName: site.company.legalName,
+      alternateName: site.company.name,
+      taxID: site.company.taxId,
+      foundingDate: site.company.founded,
       url: site.url,
       logo: new URL('/apple-touch-icon.png', site.url).href,
       email: site.email,
       telephone: site.phone,
-      address: { '@type': 'PostalAddress', addressLocality: 'Hanoi', addressCountry: 'VN' },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.company.street,
+        addressLocality: site.company.ward,
+        addressRegion: site.company.city,
+        addressCountry: 'VN',
+      },
     },
     {
       '@type': 'ProfessionalService',

@@ -20,11 +20,18 @@ import { footer, site } from '../data/site';
         <h2>Contact</h2>
         <a href={`mailto:${site.email}`}>{site.email}</a>
         <a href={site.phoneHref}>{site.phone}</a>
-        <a href="#contact">{site.location}</a>
+        <address class="sf__address">
+          {site.company.street},<br />
+          {site.company.ward},<br />
+          {site.company.city}, {site.company.country}
+        </address>
       </div>
     </div>
     <div class="sf__base">
-      <span>© {new Date().getFullYear()} Steelab</span>
+      <div class="sf__legal">
+        <span>© {new Date().getFullYear()} {site.company.legalName}</span>
+        <span>{site.company.name} · MST {site.company.taxId}</span>
+      </div>
       <a href="#main-content">Back to top ↑</a>
     </div>
   </div>
