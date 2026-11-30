@@ -6,7 +6,7 @@ import { services } from '../data/site';
     <header class="svc__intro">
       <h2 id="services-title">{services.title}</h2>
       <p>{services.intro}</p>
-      <a class="svc__link" href="#clients">{services.link} <span aria-hidden="true">↓</span></a>
+      <a class="svc__link" href={services.linkHref}>{services.link} <span aria-hidden="true">↓</span></a>
     </header>
     <div class="svc__collection">
       {services.items.map((s) => (
