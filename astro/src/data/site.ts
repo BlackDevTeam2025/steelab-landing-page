@@ -19,7 +19,7 @@ export const site = {
 
 export const nav = [
   { label: 'What we build', href: '#what-we-build' },
-  { label: 'Clients', href: '#clients' },
+  // { label: 'Clients', href: '#clients' }, // TODO: re-enable with real client data
   { label: 'How we work', href: '#how-we-work' },
 ];
 
@@ -131,7 +131,8 @@ export const marquee = { label: 'Teams we work with' };
 export const services = {
   title: 'What we build',
   intro: 'We build the gateway that keeps company data safe, and the AI tools your teams run on top of it.',
-  link: 'Meet the teams',
+  link: 'See how we work',
+  linkHref: '#how-we-work', // TODO: back to '#clients' when the clients section is on
   items: [
     {
       id: 'ai-gateway',
@@ -225,8 +226,8 @@ export const engagement = {
       brandSuffix: '.PILOT',
       name: 'Take a pilot into production.',
       text: 'We build one AI workflow with your team, such as contract review or customer support, run it on real cases and measure the result.',
-      cta: 'See client work',
-      href: '#clients',
+      cta: 'Plan a pilot', // TODO: 'See client work' → '#clients' when clients are on
+      href: '#contact',
     },
   ],
 };
