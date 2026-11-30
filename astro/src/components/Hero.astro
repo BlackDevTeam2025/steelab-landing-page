@@ -2,16 +2,23 @@
 import { getImage } from 'astro:assets';
 import Accent from './Accent.astro';
 import { hero } from '../data/site';
-import desktopBg from '../assets/hero-bg/desktop.png';
-import mobileBg from '../assets/hero-bg/mobile.png';
+import desktop1920 from '../assets/hero-bg/etching-1920.png';
+import desktop2560 from '../assets/hero-bg/etching-2560.png';
+import mobileBg from '../assets/hero-bg/etching-mobile.jpg';
 
-// Hero background from the brand kit (variant B: cream field, hex grid, workflow card).
-// Desktop and mobile use different crops, so the <picture> is written by hand.
-const desktopWidths = [1280, 1920, 2560];
-const desktop = await Promise.all(desktopWidths.map((width) => getImage({ src: desktopBg, width, format: 'webp', quality: 86 })));
-const mobile = await Promise.all([540, 1080].map((width) => getImage({ src: mobileBg, width, format: 'webp', quality: 86 })));
-const srcset = (imgs: { src: string; attributes: Record<string, any> }[]) =>
-  imgs.map((img) => `${img.src} ${img.attributes.width}w`).join(', ');
+// Hero background: hand-etched sketch on #F9EEE2 paper (same as --paper-stock), drawing on the right.
+// Desktop is 2.5:1 (1920 for 1x, 2560 for retina); mobile uses a separate 1080 square crop.
+// AVIF first, WebP second, original PNG/JPG as fallback.
+const desktopSources = [[desktop1920, 1280], [desktop1920, 1920], [desktop2560, 2560]] as const;
+const mobileWidths = [540, 1080];
+type Img = { src: string; attributes: Record<string, any> };
+const build = (format: 'avif' | 'webp', quality: number) => Promise.all([
+  Promise.all(desktopSources.map(([src, width]) => getImage({ src, width, format, quality }))),
+  Promise.all(mobileWidths.map((width) => getImage({ src: mobileBg, width, format, quality }))),
+]);
+const [[avifDesktop, avifMobile], [webpDesktop, webpMobile]] = await Promise.all([build('avif', 62), build('webp', 84)]);
+const srcset = (imgs: Img[]) => imgs.map((img) => `${img.src} ${img.attributes.width}w`).join(', ');
+const alt = 'Hand-drawn sketch of two engineers mapping a data workflow beside a laptop';
 ---
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap hero__inner">
@@ -25,11 +32,15 @@ const srcset = (imgs: { src: string; attributes: Record<string, any> }[]) =>
       </div>
     </div>
   </div>
-  <div class="hero__scene" aria-hidden="true">
+  <div class="hero__scene">
     <picture>
-      <source media="(max-width: 700px)" srcset={srcset(mobile)} sizes="100vw" />
-      <img class="hero__bg" src={desktop[1].src} srcset={srcset(desktop)} sizes="100vw"
-        width="2560" height="1024" alt="" loading="eager" fetchpriority="high" decoding="async" />
+      <source media="(max-width: 700px)" type="image/avif" srcset={srcset(avifMobile)} sizes="100vw" width="1080" height="1080" />
+      <source media="(max-width: 700px)" type="image/webp" srcset={srcset(webpMobile)} sizes="100vw" width="1080" height="1080" />
+      <source media="(max-width: 700px)" srcset={mobileBg.src} width="1080" height="1080" />
+      <source type="image/avif" srcset={srcset(avifDesktop)} sizes="100vw" width="1920" height="768" />
+      <source type="image/webp" srcset={srcset(webpDesktop)} sizes="100vw" width="1920" height="768" />
+      <img class="hero__bg" src={desktop1920.src} srcset={`${desktop1920.src} 1920w, ${desktop2560.src} 2560w`} sizes="100vw"
+        width="1920" height="768" alt={alt} loading="eager" fetchpriority="high" decoding="async" />
     </picture>
   </div>
 </section>
