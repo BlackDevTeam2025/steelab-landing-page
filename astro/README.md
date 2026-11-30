@@ -19,7 +19,7 @@ Look for `TODO` comments to find content that still needs to be filled in.
 - **Clients**: replace "Customer N" in `clients`. For logos, put files in `src/assets/clients/`, import them in `site.ts` and set `logo`; set `url` to show a website link in the dialog.
 - **Logo marquee**: hidden for now. Uncomment the two `Marquee` lines in `src/pages/index.astro` once real logos are in.
 - **Map**: `src/assets/world-dots.svg` is generated from Natural Earth data by `node scripts/build-map.mjs`, which also prints pin positions. Add a pin to `mapPins` for each new client country.
-- **Images**: hero `src/assets/team.png`, method portrait is a crop of `team.png` (replace with a real team photo), pilot card `pilot.png` (Astro converts to WebP and resizes).
+- **Images**: hero slideshow = every image in `src/assets/hero/` (file-name order; drop new files in to replace the placeholders), method portrait is a crop of `team.png` (replace with a real team photo), pilot card `pilot.png` (Astro converts to WebP and resizes).
 - **Colours and sizes**: `src/styles/global.css`, one block per section.
 
 ## Deploying to Cloudflare Pages
