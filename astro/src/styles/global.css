@@ -112,7 +112,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .hero__scene { z-index: -1; pointer-events: none; position: absolute; inset: 0; overflow: hidden; }
 .hero__scene picture { display: contents; }
 .hero__bg {
-  object-fit: cover; object-position: 100% 30%; width: 100%; height: calc(100% + 2.5rem); display: block;
+  object-fit: cover; object-position: right center; width: 100%; height: calc(100% + 2.5rem); display: block;
   transform: translate3d(0, var(--parallax, 0px), 0) scale(1.001);
   animation: hero-bg-in 1.6s cubic-bezier(.2, .7, .2, 1) both;
 }
@@ -125,7 +125,15 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero h1 { font-size: clamp(3rem, 5.8vw, 4rem); }
   .hero__intro { max-width: 34ch; }
   .hero__actions { gap: .2rem 1.05rem; }
-  .hero__bg { object-position: 100% 30%; }
+}
+@media (min-width: 701px) and (max-width: 1023px) {
+  /* Below 1024 the hero is too tall for a 2.5:1 cover crop: it would push the drawing under the copy.
+     Fit the image to the width, sit it on the bottom edge, and fade its top into the paper (#F9EEE2). */
+  .hero__bg {
+    position: absolute; bottom: 0; right: 0; height: auto;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%);
+    mask-image: linear-gradient(to bottom, transparent, #000 24%);
+  }
 }
 @media (max-width: 700px) {
   .hero__inner { min-height: auto; padding-top: clamp(2.25rem, 7vw, 3.3rem); padding-bottom: .75rem; }
@@ -136,7 +144,11 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero__actions { gap: .2rem 1.1rem; margin-top: 1.05rem; }
   .hero__actions a { gap: .5rem; font-size: .86rem; }
   .hero__scene { height: clamp(15rem, 72vw, 26rem); position: relative; inset: auto; }
-  .hero__bg { object-position: 50% 88%; height: 100%; transform: none; }
+  .hero__bg {
+    object-position: 50% 50%; height: 100%; transform: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%);
+    mask-image: linear-gradient(to bottom, transparent, #000 18%);
+  }
 }
 @media (max-width: 365px) {
   .hero__actions { column-gap: .8rem; }
