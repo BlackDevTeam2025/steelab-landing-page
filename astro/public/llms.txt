@@ -28,3 +28,7 @@ This is not Steelab LLC in Portland (steelab.com), not Steelab (M) Sdn Bhd in Ma
 - 2-week discovery: map the work that takes the most time and rank what to build first.
 - System integration (2–4 weeks): trace data between existing tools and build the connections.
 - Pilot into production: build, test and run one system with the client's team and measure the result.
+
+## Related
+
+- [Build With AI](https://steelab.click): Steelab's training brand. Hands-on courses, taught in Vietnamese, on using Claude and other AI agents to finish real work (apps, reports, videos, content schedules).

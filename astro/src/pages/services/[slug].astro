@@ -59,6 +59,7 @@ const schema = [
       <dl class="sp__grid">
         {page.build.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
+      {page.aside && <p class="sp__note">{page.aside.text} <a href={page.aside.href} target="_blank" rel="noopener">{page.aside.link}</a>.</p>}
     </section>
 
     <section class="wrap sp__block" aria-labelledby="approach-title">

@@ -32,6 +32,13 @@ export const site = {
     country: 'Việt Nam',
   },
   talk: { label: 'Let’s talk', href: '/#contact' },
+  // Sister brand: hands-on AI agent courses taught in Vietnamese.
+  training: {
+    name: 'Build With AI',
+    url: 'https://steelab.click',
+    note: 'AI agent courses, in Vietnamese',
+    description: 'Hands-on courses, taught in Vietnamese, on getting Claude and other AI agents to finish real work.',
+  },
 };
 
 export const nav = [

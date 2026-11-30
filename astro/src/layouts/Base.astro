@@ -31,6 +31,13 @@ const jsonLd = {
         addressCountry: 'VN',
       },
       sameAs: site.sameAs,
+      subOrganization: {
+        '@type': 'EducationalOrganization',
+        name: site.training.name,
+        url: site.training.url,
+        description: site.training.description,
+        parentOrganization: { '@id': orgId },
+      },
     },
     {
       '@type': 'ProfessionalService',
